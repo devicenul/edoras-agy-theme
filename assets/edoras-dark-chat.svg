@@ -26,6 +26,11 @@
       <stop offset="50%" stop-color="#ffb43b" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#e34d0e" stop-opacity="0.28"/>
     </radialGradient>
+    <linearGradient id="shootingStarTail" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f4f9ff" stop-opacity="0.90"/>
+      <stop offset="32%" stop-color="#c8e2ff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#8eb8eb" stop-opacity="0"/>
+    </linearGradient>
 
     <!-- Surface Fade -->
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
@@ -89,7 +94,14 @@
     .hearth-c { animation: hearthC 5.9s ease-in-out infinite; }
     .brazier-halo-flicker { transform-box: fill-box; transform-origin: center; animation: brazierHaloFlicker 2.1s ease-in-out infinite; }
     .brazier-core-flicker { transform-box: fill-box; transform-origin: center; animation: brazierCoreFlicker 1.7s ease-in-out infinite; }
-
+    /* Rare Faint Shooting Star Above the White Mountains (47s cycle, -7s delay) */
+    @keyframes shootingStar {
+      0%, 24.0% { transform: translate(0px, 0px); opacity: 0; }
+      24.5% { transform: translate(-36px, 13px); opacity: 0.76; }
+      25.8% { transform: translate(-126px, 46px); opacity: 0.56; }
+      26.7%, 100% { transform: translate(-182px, 66px); opacity: 0; }
+    }
+    .shooting-star-streak { animation: shootingStar 47s linear infinite -7s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
@@ -97,6 +109,7 @@
       .brazier-halo-flicker, .brazier-core-flicker { opacity: 0.90; transform: none; }
       .star-twinkle-a, .star-twinkle-b { opacity: 0.78; transform: none; }
       .mist-drift { opacity: 0.56; }
+      .shooting-star-streak { opacity: 0; display: none; }
     }
   </style>
 
@@ -128,6 +141,15 @@
       <circle cx="1128" cy="42" r="1.2" fill="#eef5ff" class="star-twinkle-a" style="animation-duration:5.1s;animation-delay:-3.5s"/>
       <circle cx="1212" cy="94" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:7.3s;animation-delay:-2.4s"/>
       <circle cx="1288" cy="52" r="1.1" fill="#eef5ff" class="star-twinkle-a" style="animation-duration:4.9s;animation-delay:-0.8s"/>
+      <!-- Rare faint shooting star above the White Mountains -->
+      <g id="shooting-star" class="calm-hide" opacity="0.62">
+        <g transform="translate(540,62)">
+          <g class="shooting-star-streak">
+            <line x1="0" y1="0" x2="60" y2="-22" stroke="url(#shootingStarTail)" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="1.4" fill="#f7fbff"/>
+          </g>
+        </g>
+      </g>
     </g>
 
     <!-- 3. Faint Alpine Snow-Peak & Valley Moonlit Mist Ribbon -->

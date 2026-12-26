@@ -61,7 +61,7 @@
   </defs>
 
   <style>
-    /* Day Alpine Clouds, Plains Cloud Shadows, Golden Grass Waves, and Chimney Smoke */
+    /* Day Alpine Clouds, Plains Cloud Shadows, Golden Grass Waves, Chimney Smoke, Banners, Riders and Hawks */
     @keyframes cloudFloat {
       0% { transform: translateX(-320px); opacity: 0; }
       10% { opacity: 0.90; }
@@ -108,7 +108,59 @@
     .grass-wave-b { transform-box: fill-box; transform-origin: center; animation: grassWaveB 23.7s ease-in-out infinite; }
     .smoke-rise-a { transform-box: fill-box; transform-origin: center; animation: smokeRiseA 13.7s ease-out infinite; }
     .smoke-rise-b { transform-box: fill-box; transform-origin: center; animation: smokeRiseB 13.7s ease-out infinite; }
-
+    @keyframes bannerWave {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      38% { transform: skewY(6deg) scaleX(0.86); }
+      72% { transform: skewY(2deg) scaleX(0.95); }
+    }
+    @keyframes riderPathA {
+      0% { transform: translate(925px, 616px) scale(0.92); opacity: 0; }
+      8% { opacity: 0.82; }
+      34% { transform: translate(1058px, 566px) scale(0.84); opacity: 0.85; }
+      58% { transform: translate(1072px, 538px) scale(0.76); opacity: 0.82; }
+      80% { transform: translate(998px, 502px) scale(0.68); opacity: 0.78; }
+      94% { opacity: 0.65; }
+      100% { transform: translate(1044px, 464px) scale(0.60); opacity: 0; }
+    }
+    @keyframes riderPathB {
+      0% { transform: translate(1042px, 466px) scale(0.60); opacity: 0; }
+      10% { opacity: 0.76; }
+      32% { transform: translate(996px, 504px) scale(0.68); opacity: 0.80; }
+      60% { transform: translate(1070px, 540px) scale(0.78); opacity: 0.84; }
+      88% { opacity: 0.78; }
+      100% { transform: translate(932px, 614px) scale(0.90); opacity: 0; }
+    }
+    @keyframes riderTrot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.2px); }
+    }
+    @keyframes hawkGlideA {
+      0% { transform: translate(-80px, 12px); opacity: 0; }
+      14% { opacity: 0.88; }
+      52% { transform: translate(115px, -16px); opacity: 0.88; }
+      86% { opacity: 0.82; }
+      100% { transform: translate(295px, 6px); opacity: 0; }
+    }
+    @keyframes hawkGlideB {
+      0% { transform: translate(240px, -8px); opacity: 0; }
+      15% { opacity: 0.84; }
+      55% { transform: translate(65px, 14px); opacity: 0.84; }
+      85% { opacity: 0.78; }
+      100% { transform: translate(-95px, -6px); opacity: 0; }
+    }
+    @keyframes hawkFlap {
+      0%, 100% { transform: scaleY(1); }
+      22% { transform: scaleY(0.34); }
+      44% { transform: scaleY(0.96); }
+      66%, 88% { transform: scaleY(0.84); }
+    }
+    .banner-wave { transform-box: fill-box; transform-origin: left center; animation: bannerWave 2.53s ease-in-out infinite; }
+    .rider-path-a { animation: riderPathA 67s linear infinite; }
+    .rider-path-b { animation: riderPathB 83s linear infinite; }
+    .rider-trot { animation: riderTrot 0.89s ease-in-out infinite; }
+    .hawk-a { animation: hawkGlideA 41.3s ease-in-out infinite; }
+    .hawk-b { animation: hawkGlideB 47.9s ease-in-out infinite; }
+    .hawk-flap { transform-box: fill-box; transform-origin: center; animation: hawkFlap 1.37s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
@@ -118,6 +170,8 @@
       .cloud-shadow-2 { transform: translateX(620px); opacity: 0.62; }
       .grass-wave-a, .grass-wave-b { opacity: 0; }
       .smoke-rise-a, .smoke-rise-b { opacity: 0.24; transform: translate(8px, -18px) scale(1.1); }
+      .rider-path-a, .rider-path-b { opacity: 0; display: none; }
+      .hawk-a, .hawk-b { opacity: 0; display: none; }
     }
   </style>
 
@@ -164,7 +218,33 @@
         <g transform="translate(942,236)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:13.7s;animation-delay:-1.2s"/></g>
         <g transform="translate(944,235)"><ellipse cx="0" cy="0" rx="11" ry="7" fill="url(#chimneySmokeGrad)" class="smoke-rise-b" style="animation-duration:13.7s;animation-delay:-5.8s"/></g>
         <g transform="translate(941,237)"><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:13.7s;animation-delay:-10.3s"/></g>
+        <g id="cottage-chimney-smoke" class="calm-hide">
+        <g transform="translate(1116,472)"><ellipse cx="0" cy="0" rx="7" ry="5" fill="url(#chimneySmokeGrad)" class="smoke-rise-b" style="animation-duration:11.3s;animation-delay:-2.4s"/></g>
+        <g transform="translate(1117,471)"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:11.3s;animation-delay:-7.9s"/></g>
+        </g>
       </g>
+    <!-- 5. Fluttering Green-and-Gold Rohan Banners -->
+    <g id="rohan-banners" class="calm-hide" opacity="0.92">
+      <g transform="translate(1008,214) scale(1.35)"><g class="banner-wave" style="animation-duration:2.17s;animation-delay:-0.31s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
+      <g transform="translate(775,315) scale(0.85)"><g class="banner-wave" style="animation-duration:2.53s;animation-delay:-1.14s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
+      <g transform="translate(1033,397) scale(0.62)"><g class="banner-wave" style="animation-duration:2.89s;animation-delay:-1.87s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
+      <g transform="translate(1071,397) scale(0.62)"><g class="banner-wave" style="animation-duration:3.19s;animation-delay:-0.73s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
+      <g transform="translate(676,349) scale(0.56)"><g class="banner-wave" style="animation-duration:2.71s;animation-delay:-1.42s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
+    </g>
+
+    <!-- 6. Distant Horse-Rider Silhouettes on the Winding Road -->
+    <g id="road-riders" class="calm-hide">
+      <g class="rider-path-a" style="animation-duration:67s;animation-delay:-19s"><g class="rider-trot" style="animation-duration:0.89s"><path d="M -5 2 L -3 -1 L 1 -1.5 L 3.5 -3 L 5 -2.5 L 4 -1 L 2.5 0.5 L 3.5 3.5 L 2.2 3.5 L 1.2 1 L -1.8 1 L -2.8 3.5 L -4 3.5 L -3.2 0.8 Z" fill="#3a2f24"/><path d="M -1 -1.2 L 0.2 -4.8 L 1.5 -4.6 L 1.0 -1.2 Z" fill="#2e241b"/></g></g>
+      <g class="rider-path-b" style="animation-duration:83s;animation-delay:-53s"><g class="rider-trot" style="animation-duration:0.97s"><path d="M -5 2 L -3 -1 L 1 -1.5 L 3.5 -3 L 5 -2.5 L 4 -1 L 2.5 0.5 L 3.5 3.5 L 2.2 3.5 L 1.2 1 L -1.8 1 L -2.8 3.5 L -4 3.5 L -3.2 0.8 Z" fill="#3a2f24"/><path d="M -1 -1.2 L 0.2 -4.8 L 1.5 -4.6 L 1.0 -1.2 Z" fill="#2e241b"/></g></g>
+    </g>
+
+    <!-- 7. High Gliding Mountain Hawks -->
+    <g id="mountain-hawks" class="calm-hide" opacity="0.78">
+      <g transform="translate(210,108) scale(0.95)"><g class="hawk-a" style="animation-duration:41.3s;animation-delay:-6.4s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.37s;animation-delay:-0.23s"/></g></g>
+      <g transform="translate(258,126) scale(0.78)"><g class="hawk-b" style="animation-duration:47.9s;animation-delay:-19.2s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.59s;animation-delay:-0.71s"/></g></g>
+      <g transform="translate(515,86) scale(0.72)"><g class="hawk-a" style="animation-duration:53.7s;animation-delay:-31.8s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.73s;animation-delay:-1.04s"/></g></g>
+      <g transform="translate(1110,92) scale(0.76)"><g class="hawk-b" style="animation-duration:59.3s;animation-delay:-14.7s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.49s;animation-delay:-0.48s"/></g></g>
+    </g>
   </g>
 
   <!-- Surface-specific edge glaze / Home bottom fade -->

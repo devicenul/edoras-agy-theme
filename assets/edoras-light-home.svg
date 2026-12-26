@@ -55,14 +55,14 @@
     <!-- Surface Fade -->
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#f3ede0" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#f3ede0" stop-opacity="0.72"/>
-      <stop offset="85%" stop-color="#f3ede0" stop-opacity="0.98"/>
+      <stop offset="54%" stop-color="#f3ede0" stop-opacity="0.54"/>
+      <stop offset="86%" stop-color="#f3ede0" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#f3ede0" stop-opacity="1"/>
     </linearGradient>
   </defs>
 
   <style>
-    /* Day Alpine Clouds, Plains Cloud Shadows, Golden Grass Waves, and Chimney Smoke, Banners, Riders and Hawks */
+    /* Day Alpine Clouds, Plains Cloud Shadows, Golden Grass Waves, Chimney Smoke, Banners, Riders and Hawks */
     @keyframes cloudFloat {
       0% { transform: translateX(-320px); opacity: 0; }
       10% { opacity: 0.90; }
@@ -219,10 +219,12 @@
         <g transform="translate(942,236)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:13.7s;animation-delay:-1.2s"/></g>
         <g transform="translate(944,235)"><ellipse cx="0" cy="0" rx="11" ry="7" fill="url(#chimneySmokeGrad)" class="smoke-rise-b" style="animation-duration:13.7s;animation-delay:-5.8s"/></g>
         <g transform="translate(941,237)"><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:13.7s;animation-delay:-10.3s"/></g>
+        <g id="cottage-chimney-smoke">
         <g transform="translate(1116,472)"><ellipse cx="0" cy="0" rx="7" ry="5" fill="url(#chimneySmokeGrad)" class="smoke-rise-b" style="animation-duration:11.3s;animation-delay:-2.4s"/></g>
         <g transform="translate(1117,471)"><ellipse cx="0" cy="0" rx="8" ry="5.5" fill="url(#chimneySmokeGrad)" class="smoke-rise-a" style="animation-duration:11.3s;animation-delay:-7.9s"/></g>
+        </g>
       </g>
-    <!-- 5. Fluttering Green-and-Gold Rohan Banners (Home only) -->
+    <!-- 5. Fluttering Green-and-Gold Rohan Banners -->
     <g id="rohan-banners" opacity="0.92">
       <g transform="translate(1008,214) scale(1.35)"><g class="banner-wave" style="animation-duration:2.17s;animation-delay:-0.31s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
       <g transform="translate(775,315) scale(0.85)"><g class="banner-wave" style="animation-duration:2.53s;animation-delay:-1.14s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
@@ -231,13 +233,13 @@
       <g transform="translate(676,349) scale(0.56)"><g class="banner-wave" style="animation-duration:2.71s;animation-delay:-1.42s"><path d="M 0 0 L 22 4 L 18 9 L 23 13 L 0 11 Z" fill="#2c5c34"/><path d="M 1 4.5 L 18 7.5 L 17 9.2 L 1 6.8 Z" fill="#d9b24c"/></g></g>
     </g>
 
-    <!-- 6. Distant Horse-Rider Silhouettes on the Winding Road (Home only) -->
+    <!-- 6. Distant Horse-Rider Silhouettes on the Winding Road -->
     <g id="road-riders">
       <g class="rider-path-a" style="animation-duration:67s;animation-delay:-19s"><g class="rider-trot" style="animation-duration:0.89s"><path d="M -5 2 L -3 -1 L 1 -1.5 L 3.5 -3 L 5 -2.5 L 4 -1 L 2.5 0.5 L 3.5 3.5 L 2.2 3.5 L 1.2 1 L -1.8 1 L -2.8 3.5 L -4 3.5 L -3.2 0.8 Z" fill="#3a2f24"/><path d="M -1 -1.2 L 0.2 -4.8 L 1.5 -4.6 L 1.0 -1.2 Z" fill="#2e241b"/></g></g>
       <g class="rider-path-b" style="animation-duration:83s;animation-delay:-53s"><g class="rider-trot" style="animation-duration:0.97s"><path d="M -5 2 L -3 -1 L 1 -1.5 L 3.5 -3 L 5 -2.5 L 4 -1 L 2.5 0.5 L 3.5 3.5 L 2.2 3.5 L 1.2 1 L -1.8 1 L -2.8 3.5 L -4 3.5 L -3.2 0.8 Z" fill="#3a2f24"/><path d="M -1 -1.2 L 0.2 -4.8 L 1.5 -4.6 L 1.0 -1.2 Z" fill="#2e241b"/></g></g>
     </g>
 
-    <!-- 7. High Gliding Mountain Hawks (Home only) -->
+    <!-- 7. High Gliding Mountain Hawks -->
     <g id="mountain-hawks" opacity="0.78">
       <g transform="translate(210,108) scale(0.95)"><g class="hawk-a" style="animation-duration:41.3s;animation-delay:-6.4s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.37s;animation-delay:-0.23s"/></g></g>
       <g transform="translate(258,126) scale(0.78)"><g class="hawk-b" style="animation-duration:47.9s;animation-delay:-19.2s"><path d="M -7 1.2 Q -3.5 -2.6 0 0 Q 3.5 -2.6 7 1.2" fill="none" stroke="#3c3329" stroke-width="1.35" stroke-linecap="round" class="hawk-flap" style="animation-duration:1.59s;animation-delay:-0.71s"/></g></g>
@@ -247,5 +249,5 @@
   </g>
 
   <!-- Surface-specific edge glaze / Home bottom fade -->
-  <rect x="0" y="555" width="1344" height="201" fill="url(#homeBottomFade)"/>
+  <rect x="0" y="605" width="1344" height="151" fill="url(#homeBottomFade)"/>
 </svg>

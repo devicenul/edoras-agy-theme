@@ -35,8 +35,8 @@
     <!-- Surface Fade -->
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0d121b" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0d121b" stop-opacity="0.72"/>
-      <stop offset="85%" stop-color="#0d121b" stop-opacity="0.98"/>
+      <stop offset="54%" stop-color="#0d121b" stop-opacity="0.54"/>
+      <stop offset="86%" stop-color="#0d121b" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#0d121b" stop-opacity="1"/>
     </linearGradient>
   </defs>
@@ -95,14 +95,14 @@
     .hearth-c { animation: hearthC 5.9s ease-in-out infinite; }
     .brazier-halo-flicker { transform-box: fill-box; transform-origin: center; animation: brazierHaloFlicker 2.1s ease-in-out infinite; }
     .brazier-core-flicker { transform-box: fill-box; transform-origin: center; animation: brazierCoreFlicker 1.7s ease-in-out infinite; }
-    /* Rare Faint Shooting Star Above the White Mountains (Dark Home-only, 113s cycle) */
+    /* Rare Faint Shooting Star Above the White Mountains (47s cycle, -7s delay) */
     @keyframes shootingStar {
-      0%, 52.0% { transform: translate(0px, 0px); opacity: 0; }
-      52.22% { transform: translate(-36px, 13px); opacity: 0.72; }
-      52.75% { transform: translate(-126px, 46px); opacity: 0.54; }
-      53.10%, 100% { transform: translate(-182px, 66px); opacity: 0; }
+      0%, 24.0% { transform: translate(0px, 0px); opacity: 0; }
+      24.5% { transform: translate(-36px, 13px); opacity: 0.76; }
+      25.8% { transform: translate(-126px, 46px); opacity: 0.56; }
+      26.7%, 100% { transform: translate(-182px, 66px); opacity: 0; }
     }
-    .shooting-star-streak { animation: shootingStar 113s linear infinite -43s; }
+    .shooting-star-streak { animation: shootingStar 47s linear infinite -7s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
@@ -142,7 +142,7 @@
       <circle cx="1128" cy="42" r="1.2" fill="#eef5ff" class="star-twinkle-a" style="animation-duration:5.1s;animation-delay:-3.5s"/>
       <circle cx="1212" cy="94" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:7.3s;animation-delay:-2.4s"/>
       <circle cx="1288" cy="52" r="1.1" fill="#eef5ff" class="star-twinkle-a" style="animation-duration:4.9s;animation-delay:-0.8s"/>
-      <!-- Rare faint shooting star above the White Mountains (Dark Home-only) -->
+      <!-- Rare faint shooting star above the White Mountains -->
       <g id="shooting-star" opacity="0.62">
         <g transform="translate(540,62)">
           <g class="shooting-star-streak">
@@ -204,5 +204,5 @@
   </g>
 
   <!-- Surface-specific edge glaze / Home bottom fade -->
-  <rect x="0" y="555" width="1344" height="201" fill="url(#homeBottomFade)"/>
+  <rect x="0" y="605" width="1344" height="151" fill="url(#homeBottomFade)"/>
 </svg>
