@@ -1,0 +1,57 @@
+{
+  "id": "edoras-dark",
+  "label": "Edoras \u2014 Meduseld (Dark)",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0d121b",
+    "foreground": "#e8edf5",
+    "primary": "#e89c38",
+    "primaryForeground": "#170e04",
+    "codeForeground": "#f2d084",
+    "sidebar": "#111824",
+    "card": "#151e2c",
+    "homeGlow": "#e89c3828",
+    "border": "#9eb6d91f",
+    "cardBorder": "#9eb6d929",
+    "link": "#82c0f0",
+    "success": "#72cc94",
+    "warning": "#f0be58",
+    "error": "#f0746c",
+    "sidebarStrong": "#090d14",
+    "cardStrong": "#1c2638",
+    "borderStrong": "#b2c8e845",
+    "cardBorderStrong": "#c0d5f254"
+  },
+  "syntax": {
+    "comment": "#899ab2",
+    "punctuation": "#a2b1c7",
+    "property": "#82c0f0",
+    "deleted": "#f0746c",
+    "inserted": "#72cc94",
+    "tag": "#e89c38",
+    "constant": "#f0be58",
+    "number": "#f2a860",
+    "string": "#8ad4a4",
+    "attrName": "#edd088",
+    "builtin": "#78cad8",
+    "operator": "#d8a872",
+    "variable": "#e8edf5",
+    "attrValue": "#8ad4a4",
+    "keyword": "#c6a4f0",
+    "function": "#f0b062",
+    "className": "#f2d084",
+    "regex": "#e68ea8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/edoras-dark-home.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      "src": "assets/edoras-dark-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.58
+    }
+  }
+}

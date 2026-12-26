@@ -1,0 +1,57 @@
+{
+  "id": "edoras-light",
+  "label": "Edoras \u2014 Meduseld (Light)",
+  "mode": "light",
+  "seeds": {
+    "background": "#f3ede0",
+    "foreground": "#241e16",
+    "primary": "#7a4b10",
+    "primaryForeground": "#faf6ee",
+    "codeForeground": "#633f0d",
+    "sidebar": "#e9e0ce",
+    "card": "#ece4d3",
+    "homeGlow": "#c4923426",
+    "border": "#382b1824",
+    "cardBorder": "#382b182e",
+    "link": "#1f573d",
+    "success": "#1d5c37",
+    "warning": "#7a4906",
+    "error": "#9c2a22",
+    "sidebarStrong": "#dfd4be",
+    "cardStrong": "#e3d9c5",
+    "borderStrong": "#2e22124a",
+    "cardBorderStrong": "#2e221259"
+  },
+  "syntax": {
+    "comment": "#5e5446",
+    "punctuation": "#574d3f",
+    "property": "#1e567a",
+    "deleted": "#9e2c24",
+    "inserted": "#1f5e39",
+    "tag": "#75450c",
+    "constant": "#7d460a",
+    "number": "#784808",
+    "string": "#215e3b",
+    "attrName": "#6b4610",
+    "builtin": "#185a68",
+    "operator": "#664724",
+    "variable": "#241e16",
+    "attrValue": "#215e3b",
+    "keyword": "#663878",
+    "function": "#1c527a",
+    "className": "#6b4610",
+    "regex": "#8f2e4c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/edoras-light-home.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    },
+    "chat": {
+      "src": "assets/edoras-light-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.36
+    }
+  }
+}
