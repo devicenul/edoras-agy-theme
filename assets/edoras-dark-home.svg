@@ -3,28 +3,76 @@
     <filter id="blurTight" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="1.5"/>
     </filter>
+    <filter id="nightCloudFilter" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.010 0.020" numOctaves="3" seed="17" result="rawNoise"/>
+      <feColorMatrix in="rawNoise" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                2.8 0 0 0 -0.82" result="cloudAlpha"/>
+      <feComposite in="SourceGraphic" in2="cloudAlpha" operator="in" result="textured"/>
+      <feGaussianBlur in="textured" stdDeviation="2.0"/>
+    </filter>
 
-    <!-- Night Alpine Mist, Hearth Firelight & Brazier Gradients -->
+    <!-- White Mountains & Meduseld Skyline Mask (moonlit clouds pass cleanly behind peaks & roof) -->
+    <mask id="mountainSkyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="756">
+      <rect x="0" y="0" width="1344" height="756" fill="#000000"/>
+      <path d="M 0 0 L 1344 0 L 1344 278 L 1255 250 L 1165 292 L 1090 296 L 1045 272 L 990 206 L 912 178 L 848 174 L 790 256 L 720 272 L 665 288 L 560 235 L 475 248 L 385 184 L 285 245 L 220 252 L 155 225 L 70 264 L 0 280 Z"
+            fill="#ffffff"/>
+    </mask>
+
+    <!-- Night Moonlit Clouds, Snow Sheen, Alpine Mist, Chimney Smoke, Hearth & Brazier Gradients -->
+    <radialGradient id="nightCloudGrad" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#9cbbe4" stop-opacity="0.32"/>
+      <stop offset="54%" stop-color="#6486b8" stop-opacity="0.16"/>
+      <stop offset="84%" stop-color="#3a5682" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#223554" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="snowSheenGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8ecff" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#9ec2eb" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#5d82b0" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="alpineMistGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#b4c9e6" stop-opacity="0.16"/>
-      <stop offset="58%" stop-color="#7691b8" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#bdd2f0" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#7c98c2" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#334866" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="nightSmokeWarmGrad" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#f2b86e" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#b8987c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#687a96" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nightSmokeCoolGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c6d8f0" stop-opacity="0.30"/>
+      <stop offset="54%" stop-color="#8ba4c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4e6688" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="hearthHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffcf75" stop-opacity="0.54"/>
-      <stop offset="48%" stop-color="#e88a28" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#ffd580" stop-opacity="0.66"/>
+      <stop offset="46%" stop-color="#ec8e28" stop-opacity="0.30"/>
       <stop offset="100%" stop-color="#8c3208" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="brazierGroundPool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffba52" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#e06b18" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#6e1e04" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="brazierHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffd26e" stop-opacity="0.88"/>
-      <stop offset="34%" stop-color="#f0721c" stop-opacity="0.46"/>
-      <stop offset="70%" stop-color="#a82806" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#ffd878" stop-opacity="0.92"/>
+      <stop offset="34%" stop-color="#f2761d" stop-opacity="0.50"/>
+      <stop offset="70%" stop-color="#a82806" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#5e0e02" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="brazierCore" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff7d4" stop-opacity="1"/>
-      <stop offset="50%" stop-color="#ffb43b" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#e34d0e" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#fff8da" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#ffb842" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#e34d0e" stop-opacity="0.32"/>
+    </radialGradient>
+    <radialGradient id="patrolTorchHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe494" stop-opacity="0.88"/>
+      <stop offset="42%" stop-color="#f08222" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#7a2406" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="shootingStarTail" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f4f9ff" stop-opacity="0.90"/>
@@ -42,7 +90,18 @@
   </defs>
 
   <style>
-    /* Alpine Stars, Moonlit Mist, Breathing Meduseld Firelight and Flickering Gate Braziers */
+    /* Alpine Stars, Moonlit Clouds, Snow Sheen, Mist, Smoke, Embers, Firelight, Braziers and Patrol */
+    .calm-hide { display: none; }
+    @keyframes nightCloudFloat {
+      0% { transform: translateX(-320px); opacity: 0; }
+      12% { opacity: 0.92; }
+      86% { opacity: 0.92; }
+      100% { transform: translateX(1260px); opacity: 0; }
+    }
+    @keyframes snowSheen {
+      0%, 100% { opacity: 0.36; }
+      48% { opacity: 0.94; }
+    }
     @keyframes starTwinkleA {
       0%, 100% { opacity: 0.24; transform: scale(0.80); }
       36% { opacity: 1; transform: scale(1.20); }
@@ -55,45 +114,86 @@
       82% { opacity: 0.78; transform: scale(1.06); }
     }
     @keyframes mistDrift {
-      0%, 100% { transform: translate(-28px, 2px); opacity: 0.42; }
-      50% { transform: translate(34px, -4px); opacity: 0.84; }
+      0%, 100% { transform: translate(-36px, 3px); opacity: 0.48; }
+      50% { transform: translate(44px, -5px); opacity: 0.92; }
+    }
+    @keyframes nightSmokeA {
+      0% { transform: translate(0px, 0px) scale(0.55); opacity: 0; }
+      16% { transform: translate(7px, -11px) scale(0.86); opacity: 0.74; }
+      48% { transform: translate(-3px, -28px) scale(1.28); opacity: 0.50; }
+      78% { transform: translate(15px, -46px) scale(1.74); opacity: 0.22; }
+      100% { transform: translate(26px, -64px) scale(2.10); opacity: 0; }
+    }
+    @keyframes nightSmokeB {
+      0% { transform: translate(0px, 0px) scale(0.50); opacity: 0; }
+      18% { transform: translate(-5px, -12px) scale(0.88); opacity: 0.70; }
+      52% { transform: translate(11px, -30px) scale(1.32); opacity: 0.46; }
+      80% { transform: translate(4px, -48px) scale(1.78); opacity: 0.20; }
+      100% { transform: translate(22px, -66px) scale(2.15); opacity: 0; }
+    }
+    @keyframes emberRiseA {
+      0% { transform: translate(0px, 0px) scale(0.75); opacity: 0; }
+      14% { transform: translate(5px, -8px) scale(1.05); opacity: 0.96; }
+      46% { transform: translate(14px, -22px) scale(0.92); opacity: 0.78; }
+      78% { transform: translate(24px, -36px) scale(0.68); opacity: 0.36; }
+      100% { transform: translate(34px, -48px) scale(0.40); opacity: 0; }
+    }
+    @keyframes emberRiseB {
+      0% { transform: translate(0px, 0px) scale(0.70); opacity: 0; }
+      16% { transform: translate(3px, -9px) scale(1.00); opacity: 0.92; }
+      50% { transform: translate(12px, -25px) scale(0.86); opacity: 0.72; }
+      80% { transform: translate(20px, -40px) scale(0.62); opacity: 0.30; }
+      100% { transform: translate(28px, -54px) scale(0.35); opacity: 0; }
     }
     @keyframes hearthA {
-      0%, 100% { opacity: 0.62; }
-      28% { opacity: 0.98; }
-      56% { opacity: 0.72; }
-      82% { opacity: 0.92; }
+      0%, 100% { opacity: 0.64; }
+      28% { opacity: 1.00; }
+      56% { opacity: 0.74; }
+      82% { opacity: 0.94; }
     }
     @keyframes hearthB {
-      0%, 100% { opacity: 0.86; }
-      22% { opacity: 0.58; }
+      0%, 100% { opacity: 0.88; }
+      22% { opacity: 0.60; }
       52% { opacity: 1.00; }
-      78% { opacity: 0.74; }
+      78% { opacity: 0.76; }
     }
     @keyframes hearthC {
-      0%, 100% { opacity: 0.70; }
-      34% { opacity: 0.56; }
-      64% { opacity: 0.96; }
-      88% { opacity: 0.68; }
+      0%, 100% { opacity: 0.72; }
+      34% { opacity: 0.58; }
+      64% { opacity: 0.98; }
+      88% { opacity: 0.70; }
     }
     @keyframes brazierHaloFlicker {
       0%, 100% { transform: scale(0.92); opacity: 0.82; }
-      36% { transform: scale(1.10); opacity: 1.0; }
+      36% { transform: scale(1.12); opacity: 1.0; }
       70% { transform: scale(0.96); opacity: 0.88; }
+    }
+    @keyframes brazierPoolFlicker {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      38% { transform: scale(1.08); opacity: 0.96; }
+      72% { transform: scale(0.97); opacity: 0.82; }
     }
     @keyframes brazierCoreFlicker {
       0%, 100% { transform: scale(0.94); opacity: 0.88; }
-      30% { transform: scale(1.07); opacity: 1.0; }
+      30% { transform: scale(1.08); opacity: 1.0; }
       62% { transform: scale(0.91); opacity: 0.84; }
-      84% { transform: scale(1.04); opacity: 0.96; }
+      84% { transform: scale(1.05); opacity: 0.96; }
     }
+    .night-cloud-1 { animation: nightCloudFloat 137s linear infinite -31s; }
+    .night-cloud-2 { animation: nightCloudFloat 173s linear infinite -103s; }
+    .snow-sheen { animation: snowSheen 19.3s ease-in-out infinite; }
     .star-twinkle-a { transform-box: fill-box; transform-origin: center; animation: starTwinkleA 5.4s ease-in-out infinite; }
     .star-twinkle-b { transform-box: fill-box; transform-origin: center; animation: starTwinkleB 6.2s ease-in-out infinite; }
-    .mist-drift { animation: mistDrift 59s ease-in-out infinite; }
+    .mist-drift { animation: mistDrift 53s ease-in-out infinite; }
+    .night-smoke-a { transform-box: fill-box; transform-origin: center; animation: nightSmokeA 13.7s ease-out infinite; }
+    .night-smoke-b { transform-box: fill-box; transform-origin: center; animation: nightSmokeB 13.7s ease-out infinite; }
+    .ember-rise-a { transform-box: fill-box; transform-origin: center; animation: emberRiseA 4.7s ease-out infinite; }
+    .ember-rise-b { transform-box: fill-box; transform-origin: center; animation: emberRiseB 5.3s ease-out infinite; }
     .hearth-a { animation: hearthA 6.3s ease-in-out infinite; }
     .hearth-b { animation: hearthB 7.1s ease-in-out infinite; }
     .hearth-c { animation: hearthC 5.9s ease-in-out infinite; }
     .brazier-halo-flicker { transform-box: fill-box; transform-origin: center; animation: brazierHaloFlicker 2.1s ease-in-out infinite; }
+    .brazier-pool-flicker { transform-box: fill-box; transform-origin: center; animation: brazierPoolFlicker 2.1s ease-in-out infinite; }
     .brazier-core-flicker { transform-box: fill-box; transform-origin: center; animation: brazierCoreFlicker 1.7s ease-in-out infinite; }
     /* Rare Faint Shooting Star Above the White Mountains (47s cycle, -7s delay) */
     @keyframes shootingStar {
@@ -102,15 +202,38 @@
       25.8% { transform: translate(-126px, 46px); opacity: 0.56; }
       26.7%, 100% { transform: translate(-182px, 66px); opacity: 0; }
     }
+    /* Night Watch Torch Patrol along the Winding Road from Right Gate to Meduseld (47s cycle, appears within ~4s) */
+    @keyframes nightPatrolPath {
+      0% { transform: translate(1055px, 514px) scale(0.95); opacity: 0; }
+      8% { transform: translate(1028px, 500px) scale(0.92); opacity: 0.94; }
+      22% { transform: translate(965px, 470px) scale(0.86); opacity: 0.96; }
+      38% { transform: translate(905px, 434px) scale(0.80); opacity: 0.94; }
+      52% { transform: translate(934px, 412px) scale(0.76); opacity: 0.92; }
+      68% { transform: translate(865px, 394px) scale(0.72); opacity: 0.90; }
+      84% { transform: translate(758px, 366px) scale(0.68); opacity: 0.86; }
+      94% { transform: translate(784px, 352px) scale(0.64); opacity: 0.72; }
+      100% { transform: translate(798px, 344px) scale(0.60); opacity: 0; }
+    }
+    @keyframes patrolBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.0px); }
+    }
     .shooting-star-streak { animation: shootingStar 47s linear infinite -7s; }
+    .night-patrol-path { animation: nightPatrolPath 47s linear infinite -2s; }
+    .patrol-bob { animation: patrolBob 0.95s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      .hearth-a, .hearth-b, .hearth-c { opacity: 0.82; }
-      .brazier-halo-flicker, .brazier-core-flicker { opacity: 0.90; transform: none; }
+      .night-cloud-1 { transform: translateX(140px); opacity: 0.70; }
+      .night-cloud-2 { transform: translateX(560px); opacity: 0.64; }
+      .snow-sheen { opacity: 0.56; }
+      .hearth-a, .hearth-b, .hearth-c { opacity: 0.84; }
+      .brazier-halo-flicker, .brazier-pool-flicker, .brazier-core-flicker { opacity: 0.90; transform: none; }
       .star-twinkle-a, .star-twinkle-b { opacity: 0.78; transform: none; }
-      .mist-drift { opacity: 0.56; }
-      .shooting-star-streak { opacity: 0; display: none; }
+      .mist-drift { opacity: 0.62; }
+      .night-smoke-a, .night-smoke-b { opacity: 0.22; transform: translate(8px, -18px) scale(1.1); }
+      .ember-rise-a, .ember-rise-b { opacity: 0; }
+      .shooting-star-streak, .night-patrol-path { opacity: 0; display: none; }
     }
   </style>
 
@@ -153,52 +276,125 @@
       </g>
     </g>
 
-    <!-- 3. Faint Alpine Snow-Peak & Valley Moonlit Mist Ribbon -->
-    <g id="alpine-mist" opacity="0.84" style="mix-blend-mode:screen">
-        <ellipse cx="260" cy="268" rx="185" ry="24" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:53.3s;animation-delay:-12.4s"/>
-        <ellipse cx="455" cy="298" rx="165" ry="22" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:67.1s;animation-delay:-31.8s"/>
-        <ellipse cx="295" cy="412" rx="235" ry="34" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:79.3s;animation-delay:-44.6s"/>
-        <ellipse cx="1230" cy="398" rx="155" ry="26" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:61.7s;animation-delay:-19.2s"/>
+    <!-- 2b. Soft Drifting Moonlit Alpine Clouds behind the White Mountains -->
+    <g id="night-clouds" mask="url(#mountainSkyMask)" opacity="0.86" style="mix-blend-mode:screen">
+      <g class="night-cloud-1">
+        <g filter="url(#nightCloudFilter)">
+          <ellipse cx="180" cy="108" rx="170" ry="34" fill="url(#nightCloudGrad)"/>
+          <ellipse cx="260" cy="94" rx="120" ry="36" fill="url(#nightCloudGrad)"/>
+        </g>
+      </g>
+      <g class="night-cloud-2">
+        <g filter="url(#nightCloudFilter)">
+          <ellipse cx="160" cy="164" rx="150" ry="26" fill="url(#nightCloudGrad)" opacity="0.88"/>
+          <ellipse cx="230" cy="150" rx="102" ry="28" fill="url(#nightCloudGrad)" opacity="0.92"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 2c. Breathing Silver-Blue Moonlight Sheen on the Snow Peaks -->
+    <g id="snow-peak-sheen" opacity="0.86" style="mix-blend-mode:screen">
+        <g transform="translate(382,224) rotate(-24)"><ellipse cx="0" cy="0" rx="48" ry="22" fill="url(#snowSheenGrad)" class="snow-sheen" style="animation-duration:17.3s;animation-delay:-3.1s"/></g>
+        <g transform="translate(332,256) rotate(-28)"><ellipse cx="0" cy="0" rx="42" ry="16" fill="url(#snowSheenGrad)" class="snow-sheen" style="animation-duration:21.7s;animation-delay:-9.4s"/></g>
+        <g transform="translate(156,258) rotate(-22)"><ellipse cx="0" cy="0" rx="38" ry="14" fill="url(#snowSheenGrad)" class="snow-sheen" style="animation-duration:19.9s;animation-delay:-12.8s"/></g>
+        <g transform="translate(556,268) rotate(18)"><ellipse cx="0" cy="0" rx="36" ry="14" fill="url(#snowSheenGrad)" class="snow-sheen" style="animation-duration:23.3s;animation-delay:-6.2s"/></g>
+        <g transform="translate(1248,278) rotate(-20)"><ellipse cx="0" cy="0" rx="44" ry="16" fill="url(#snowSheenGrad)" class="snow-sheen" style="animation-duration:25.1s;animation-delay:-15.6s"/></g>
+      </g>
+
+    <!-- 3. Alpine Snow-Peak & Valley Moonlit Mist Ribbons -->
+    <g id="alpine-mist" opacity="0.92" style="mix-blend-mode:screen">
+        <ellipse cx="260" cy="268" rx="195" ry="26" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:47.3s;animation-delay:-12.4s"/>
+        <ellipse cx="455" cy="298" rx="175" ry="24" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:59.1s;animation-delay:-31.8s"/>
+        <ellipse cx="295" cy="412" rx="245" ry="36" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:67.3s;animation-delay:-44.6s"/>
+        <ellipse cx="430" cy="446" rx="200" ry="28" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:53.7s;animation-delay:-22.5s"/>
+        <ellipse cx="1230" cy="398" rx="165" ry="28" fill="url(#alpineMistGrad)" class="mist-drift" style="animation-duration:57.1s;animation-delay:-19.2s"/>
+      </g>
+
+    <!-- 3b. Warm-Lit Night Chimney Smoke Rising from Meduseld & Cottages -->
+    <g id="night-chimney-smoke" opacity="0.78" style="mix-blend-mode:screen">
+        <g transform="translate(924,186)"><ellipse cx="0" cy="0" rx="10" ry="6.5" fill="url(#nightSmokeWarmGrad)" class="night-smoke-a" style="animation-duration:13.7s;animation-delay:-1.4s"/></g>
+        <g transform="translate(926,184)"><ellipse cx="0" cy="0" rx="12" ry="7.5" fill="url(#nightSmokeCoolGrad)" class="night-smoke-b" style="animation-duration:13.7s;animation-delay:-6.1s"/></g>
+        <g transform="translate(923,185)"><ellipse cx="0" cy="0" rx="11" ry="7.0" fill="url(#nightSmokeCoolGrad)" class="night-smoke-a" style="animation-duration:13.7s;animation-delay:-10.5s"/></g>
+        <g transform="translate(695,336)"><ellipse cx="0" cy="0" rx="7.5" ry="5.0" fill="url(#nightSmokeWarmGrad)" class="night-smoke-b" style="animation-duration:11.3s;animation-delay:-2.1s"/></g>
+        <g transform="translate(697,335)"><ellipse cx="0" cy="0" rx="8.5" ry="5.5" fill="url(#nightSmokeCoolGrad)" class="night-smoke-a" style="animation-duration:11.3s;animation-delay:-7.6s"/></g>
+        <g transform="translate(905,372)"><ellipse cx="0" cy="0" rx="7.5" ry="5.0" fill="url(#nightSmokeWarmGrad)" class="night-smoke-a" style="animation-duration:12.7s;animation-delay:-3.4s"/></g>
+        <g transform="translate(907,371)"><ellipse cx="0" cy="0" rx="8.5" ry="5.5" fill="url(#nightSmokeCoolGrad)" class="night-smoke-b" style="animation-duration:12.7s;animation-delay:-9.2s"/></g>
       </g>
 
     <!-- 4. Warm Golden Firelight Breathing from Meduseld & Village Cottages -->
-    <g id="meduseld-firelight" opacity="0.94" style="mix-blend-mode:screen">
-      <ellipse cx="848" cy="294" rx="28" ry="30" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:5.7s;animation-delay:-0.8s"/>
-        <ellipse cx="816" cy="298" rx="20" ry="24" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:6.9s;animation-delay:-2.6s"/>
-        <ellipse cx="878" cy="296" rx="20" ry="24" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:6.1s;animation-delay:-4.1s"/>
-        <ellipse cx="792" cy="304" rx="16" ry="18" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:7.3s;animation-delay:-1.7s"/>
-        <ellipse cx="848" cy="258" rx="32" ry="16" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:8.3s;animation-delay:-3.4s"/>
-        <ellipse cx="810" cy="336" rx="22" ry="14" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:6.7s;animation-delay:-5.2s"/>
-        <ellipse cx="924" cy="294" rx="14" ry="16" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.3s;animation-delay:-1.1s"/>
-        <ellipse cx="948" cy="294" rx="14" ry="16" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:7.1s;animation-delay:-3.9s"/>
-        <ellipse cx="972" cy="296" rx="14" ry="16" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.3s;animation-delay:-0.5s"/>
-        <ellipse cx="994" cy="298" rx="14" ry="16" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.9s;animation-delay:-2.3s"/>
-        <ellipse cx="1016" cy="302" rx="22" ry="24" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.5s;animation-delay:-4.7s"/>
-        <ellipse cx="964" cy="232" rx="13" ry="11" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:7.9s;animation-delay:-2.8s"/>
-        <ellipse cx="988" cy="238" rx="12" ry="10" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:6.1s;animation-delay:-1.4s"/>
-        <ellipse cx="714" cy="354" rx="15" ry="13" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:7.7s;animation-delay:-3.1s"/>
-        <ellipse cx="916" cy="386" rx="15" ry="13" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.5s;animation-delay:-0.9s"/>
-        <ellipse cx="954" cy="390" rx="14" ry="12" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:8.1s;animation-delay:-4.5s"/>
-        <ellipse cx="1162" cy="456" rx="22" ry="16" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.9s;animation-delay:-2.1s"/>
+    <g id="meduseld-firelight" opacity="0.96" style="mix-blend-mode:screen">
+      <ellipse cx="848" cy="296" rx="36" ry="36" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:5.7s;animation-delay:-0.8s"/>
+        <ellipse cx="816" cy="300" rx="26" ry="28" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:6.9s;animation-delay:-2.6s"/>
+        <ellipse cx="878" cy="298" rx="26" ry="28" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:6.1s;animation-delay:-4.1s"/>
+        <ellipse cx="792" cy="306" rx="20" ry="22" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:7.3s;animation-delay:-1.7s"/>
+        <ellipse cx="848" cy="258" rx="36" ry="18" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:8.3s;animation-delay:-3.4s"/>
+        <ellipse cx="810" cy="336" rx="28" ry="17" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:6.7s;animation-delay:-5.2s"/>
+        <ellipse cx="792" cy="350" rx="24" ry="14" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:7.5s;animation-delay:-2.1s"/>
+        <ellipse cx="924" cy="294" rx="17" ry="19" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.3s;animation-delay:-1.1s"/>
+        <ellipse cx="948" cy="294" rx="17" ry="19" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:7.1s;animation-delay:-3.9s"/>
+        <ellipse cx="972" cy="296" rx="17" ry="19" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.3s;animation-delay:-0.5s"/>
+        <ellipse cx="994" cy="298" rx="17" ry="19" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.9s;animation-delay:-2.3s"/>
+        <ellipse cx="1016" cy="304" rx="28" ry="28" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.5s;animation-delay:-4.7s"/>
+        <ellipse cx="1018" cy="318" rx="22" ry="14" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:7.3s;animation-delay:-1.9s"/>
+        <ellipse cx="964" cy="232" rx="15" ry="13" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:7.9s;animation-delay:-2.8s"/>
+        <ellipse cx="988" cy="238" rx="14" ry="12" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:6.1s;animation-delay:-1.4s"/>
+        <ellipse cx="714" cy="354" rx="17" ry="15" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:7.7s;animation-delay:-3.1s"/>
+        <ellipse cx="916" cy="386" rx="17" ry="15" fill="url(#hearthHalo)" class="hearth-b" style="animation-duration:5.5s;animation-delay:-0.9s"/>
+        <ellipse cx="954" cy="390" rx="16" ry="14" fill="url(#hearthHalo)" class="hearth-c" style="animation-duration:8.1s;animation-delay:-4.5s"/>
+        <ellipse cx="1162" cy="456" rx="24" ry="18" fill="url(#hearthHalo)" class="hearth-a" style="animation-duration:6.9s;animation-delay:-2.1s"/>
     </g>
 
-    <!-- 5. Flickering Palisade Gate Braziers & Porch Torches -->
+    <!-- 5. Flickering Palisade Gate Braziers, Ground Pools & Porch Torches -->
     <g id="gate-braziers" opacity="1" style="mix-blend-mode:screen">
+      <g id="brazier-ground-pools">
+        <ellipse cx="624" cy="494" rx="34" ry="10" fill="url(#brazierGroundPool)" class="brazier-pool-flicker" style="animation-duration:1.93s;animation-delay:-0.41s"/>
+        <ellipse cx="688" cy="502" rx="32" ry="9" fill="url(#brazierGroundPool)" class="brazier-pool-flicker" style="animation-duration:2.27s;animation-delay:-1.19s"/>
+        <ellipse cx="1020" cy="534" rx="38" ry="11" fill="url(#brazierGroundPool)" class="brazier-pool-flicker" style="animation-duration:2.11s;animation-delay:-0.73s"/>
+        <ellipse cx="1090" cy="530" rx="36" ry="10" fill="url(#brazierGroundPool)" class="brazier-pool-flicker" style="animation-duration:2.41s;animation-delay:-1.53s"/>
+      </g>
       <g id="brazier-halos">
-        <circle cx="624" cy="474" r="30" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:1.93s;animation-delay:-0.41s"/>
-        <circle cx="688" cy="482" r="28" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.27s;animation-delay:-1.19s"/>
-        <circle cx="1020" cy="512" r="30" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.11s;animation-delay:-0.73s"/>
-        <circle cx="1090" cy="508" r="28" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.41s;animation-delay:-1.53s"/>
-        <circle cx="826" cy="298" r="18" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:1.73s;animation-delay:-0.29s"/>
-        <circle cx="866" cy="298" r="18" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.33s;animation-delay:-1.07s"/>
+        <circle cx="624" cy="474" r="34" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:1.93s;animation-delay:-0.41s"/>
+        <circle cx="688" cy="482" r="32" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.27s;animation-delay:-1.19s"/>
+        <circle cx="1020" cy="512" r="34" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.11s;animation-delay:-0.73s"/>
+        <circle cx="1090" cy="508" r="32" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.41s;animation-delay:-1.53s"/>
+        <circle cx="826" cy="298" r="20" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:1.73s;animation-delay:-0.29s"/>
+        <circle cx="866" cy="298" r="20" fill="url(#brazierHalo)" class="brazier-halo-flicker" style="animation-duration:2.33s;animation-delay:-1.07s"/>
       </g>
       <g id="brazier-cores" filter="url(#blurTight)">
-        <ellipse cx="624" cy="473" rx="4.4" ry="6.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.57s;animation-delay:-0.83s"/>
-        <ellipse cx="688" cy="481" rx="4.2" ry="5.6" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.79s;animation-delay:-0.37s"/>
-        <ellipse cx="1020" cy="511" rx="4.4" ry="6.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.63s;animation-delay:-1.11s"/>
-        <ellipse cx="1090" cy="507" rx="4.2" ry="5.6" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.87s;animation-delay:-0.61s"/>
-        <ellipse cx="826" cy="297" rx="2.8" ry="3.8" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.49s;animation-delay:-0.97s"/>
-        <ellipse cx="866" cy="297" rx="2.8" ry="3.8" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.97s;animation-delay:-0.53s"/>
+        <ellipse cx="624" cy="473" rx="4.6" ry="6.4" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.57s;animation-delay:-0.83s"/>
+        <ellipse cx="688" cy="481" rx="4.4" ry="6.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.79s;animation-delay:-0.37s"/>
+        <ellipse cx="1020" cy="511" rx="4.6" ry="6.4" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.63s;animation-delay:-1.11s"/>
+        <ellipse cx="1090" cy="507" rx="4.4" ry="6.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.87s;animation-delay:-0.61s"/>
+        <ellipse cx="826" cy="297" rx="3.0" ry="4.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.49s;animation-delay:-0.97s"/>
+        <ellipse cx="866" cy="297" rx="3.0" ry="4.0" fill="url(#brazierCore)" class="brazier-core-flicker" style="animation-duration:1.97s;animation-delay:-0.53s"/>
+      </g>
+    </g>
+
+    <!-- 5b. Rising Warm Orange-Gold Brazier & Porch Embers -->
+    <g id="brazier-embers" opacity="0.94" style="mix-blend-mode:screen">
+        <g transform="translate(623,470)"><circle cx="0" cy="0" r="1.5" fill="#ffd56b" class="ember-rise-a" style="animation-duration:4.3s;animation-delay:-0.5s"/></g>
+        <g transform="translate(626,468)"><circle cx="0" cy="0" r="1.2" fill="#ff9e38" class="ember-rise-b" style="animation-duration:5.7s;animation-delay:-2.9s"/></g>
+        <g transform="translate(687,478)"><circle cx="0" cy="0" r="1.4" fill="#ffc857" class="ember-rise-b" style="animation-duration:4.9s;animation-delay:-1.8s"/></g>
+        <g transform="translate(690,476)"><circle cx="0" cy="0" r="1.1" fill="#ffae42" class="ember-rise-a" style="animation-duration:6.1s;animation-delay:-4.1s"/></g>
+        <g transform="translate(1019,508)"><circle cx="0" cy="0" r="1.6" fill="#ffd975" class="ember-rise-a" style="animation-duration:4.1s;animation-delay:-1.1s"/></g>
+        <g transform="translate(1022,506)"><circle cx="0" cy="0" r="1.3" fill="#ff9933" class="ember-rise-b" style="animation-duration:5.3s;animation-delay:-3.4s"/></g>
+        <g transform="translate(1089,504)"><circle cx="0" cy="0" r="1.5" fill="#ffca5c" class="ember-rise-b" style="animation-duration:4.7s;animation-delay:-0.7s"/></g>
+        <g transform="translate(1092,502)"><circle cx="0" cy="0" r="1.2" fill="#ffa63b" class="ember-rise-a" style="animation-duration:5.9s;animation-delay:-3.9s"/></g>
+        <g transform="translate(825,294)"><circle cx="0" cy="0" r="1.2" fill="#ffd56b" class="ember-rise-a" style="animation-duration:4.5s;animation-delay:-1.6s"/></g>
+        <g transform="translate(828,293)"><circle cx="0" cy="0" r="1.0" fill="#ffaa3d" class="ember-rise-b" style="animation-duration:5.5s;animation-delay:-3.2s"/></g>
+        <g transform="translate(865,294)"><circle cx="0" cy="0" r="1.2" fill="#ffd266" class="ember-rise-b" style="animation-duration:4.8s;animation-delay:-2.3s"/></g>
+        <g transform="translate(868,293)"><circle cx="0" cy="0" r="1.0" fill="#ffa238" class="ember-rise-a" style="animation-duration:6.3s;animation-delay:-4.7s"/></g>
+      </g>
+
+    <!-- 6. Night Watch Torch Patrol on the Winding Road -->
+    <g id="night-torch-patrol">
+      <g class="night-patrol-path">
+        <g class="patrol-bob">
+          <path d="M -4 2.5 L -2.2 -0.8 L 0.8 -1.2 L 3.0 -2.4 L 4.2 -1.8 L 3.2 -0.5 L 1.8 0.8 L 2.6 3.2 L 1.6 3.2 L 0.8 1.2 L -1.5 1.2 L -2.3 3.2 L -3.3 3.2 L -2.6 1.0 Z" fill="#121824" opacity="0.88"/>
+          <path d="M -0.8 -1.0 L 0.2 -4.2 L 1.4 -4.0 L 1.0 -1.0 Z" fill="#0e131e" opacity="0.90"/>
+          <circle cx="2.6" cy="-4.6" r="16" fill="url(#patrolTorchHalo)" class="brazier-halo-flicker" style="animation-duration:1.83s;animation-delay:-0.5s;mix-blend-mode:screen"/>
+          <circle cx="2.6" cy="-4.6" r="1.8" fill="#fff5cc" style="mix-blend-mode:screen"/>
+        </g>
       </g>
     </g>
   </g>
