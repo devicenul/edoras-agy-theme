@@ -643,7 +643,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     </filter>
 
     <!-- White Mountains Skyline Mask (clouds pass cleanly behind the snow-dusted peaks & Meduseld) -->
-    <mask id="mountainSkyMask">
+    <mask id="mountainSkyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="756">
       <rect x="0" y="0" width="1344" height="756" fill="#000000"/>
       <path d="M 0 0 L 1344 0 L 1344 185 L 1305 182 L 1225 152 L 1140 185 L 1040 200 L 965 145 L 855 88 L 735 152 L 695 195 L 610 175 L 470 238 L 395 300 L 290 215 L 175 260 L 75 265 L 0 285 Z"
             fill="#ffffff"/>
