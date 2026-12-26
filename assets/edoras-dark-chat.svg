@@ -90,7 +90,6 @@
 
   <style>
     /* Alpine Stars, Moonlit Clouds, Snow Sheen, Mist, Smoke, Embers, Firelight, Braziers and Patrol */
-    .calm-hide { display: none; }
     @keyframes nightCloudFloat {
       0% { transform: translateX(-320px); opacity: 0; }
       12% { opacity: 0.92; }

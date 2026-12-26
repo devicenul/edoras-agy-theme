@@ -795,7 +795,6 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         calm_attr = "" if is_home else ' class="calm-hide"'
 
         style_mode = f"""    /* Alpine Stars, Moonlit Clouds, Snow Sheen, Mist, Smoke, Embers, Firelight, Braziers and Patrol */
-    .calm-hide {{ display: none; }}
     @keyframes nightCloudFloat {{
       0% {{ transform: translateX(-320px); opacity: 0; }}
       12% {{ opacity: 0.92; }}
@@ -1127,7 +1126,6 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     </g>"""
 
         style_mode = f"""    /* Day Alpine Clouds, Sunbeams, Roof and River Shimmer, Meadow Motes, Grass Waves, Smoke, Banners, Riders and Hawks */
-    .calm-hide {{ display: none; }}
     @keyframes cloudFloat {{
       0% {{ transform: translateX(-320px); opacity: 0; }}
       10% {{ opacity: 0.90; }}

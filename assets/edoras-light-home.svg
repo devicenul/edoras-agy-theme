@@ -82,7 +82,6 @@
 
   <style>
     /* Day Alpine Clouds, Sunbeams, Roof and River Shimmer, Meadow Motes, Grass Waves, Smoke, Banners, Riders and Hawks */
-    .calm-hide { display: none; }
     @keyframes cloudFloat {
       0% { transform: translateX(-320px); opacity: 0; }
       10% { opacity: 0.90; }
