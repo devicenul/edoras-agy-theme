@@ -210,33 +210,39 @@ def check_wcag(theme: dict) -> bool:
 
 
 def build_meduseld_firelight() -> str:
-    """Warm golden firelight breathing from Meduseld's arched timber doors, stairs, eaves, and village cottages."""
+    """Warm golden firelight breathing from Meduseld's arched timber doors, upper clerestory, flank windows, and lit village cottages."""
     # (cx, cy, rx, ry, dur, delay, cls)
     windows = [
-        # Meduseld front triple arched doors, porch & warm threshold spill
-        (848, 296, 36, 36, 5.7, -0.8, "hearth-a"),
-        (816, 300, 26, 28, 6.9, -2.6, "hearth-b"),
-        (878, 298, 26, 28, 6.1, -4.1, "hearth-c"),
-        (792, 306, 20, 22, 7.3, -1.7, "hearth-a"),
-        # Upper front gable eaves & grand stone stairs warm spill
-        (848, 258, 36, 18, 8.3, -3.4, "hearth-b"),
-        (810, 336, 28, 17, 6.7, -5.2, "hearth-c"),
-        (792, 350, 24, 14, 7.5, -2.1, "hearth-a"),
-        # Right flank timber windows & side arched doorway
-        (924, 294, 17, 19, 5.3, -1.1, "hearth-b"),
-        (948, 294, 17, 19, 7.1, -3.9, "hearth-c"),
-        (972, 296, 17, 19, 6.3, -0.5, "hearth-a"),
-        (994, 298, 17, 19, 5.9, -2.3, "hearth-b"),
-        (1016, 304, 28, 28, 6.5, -4.7, "hearth-a"),
-        (1018, 318, 22, 14, 7.3, -1.9, "hearth-c"),
-        # Roof dormers
-        (964, 232, 15, 13, 7.9, -2.8, "hearth-c"),
-        (988, 238, 14, 12, 6.1, -1.4, "hearth-b"),
-        # Village cottage windows below Meduseld
-        (714, 354, 17, 15, 7.7, -3.1, "hearth-a"),
-        (916, 386, 17, 15, 5.5, -0.9, "hearth-b"),
-        (954, 390, 16, 14, 8.1, -4.5, "hearth-c"),
-        (1162, 456, 24, 18, 6.9, -2.1, "hearth-a"),
+        # Meduseld front triple arched doors & upper front gable window strip
+        (851, 329, 13, 18, 5.7, -0.8, "hearth-a"),
+        (867, 329, 15, 19, 6.9, -2.6, "hearth-b"),
+        (882, 329, 14, 18, 6.1, -4.1, "hearth-c"),
+        (869, 299, 27, 9, 7.3, -1.7, "hearth-a"),
+        (866, 275, 16, 11, 8.3, -3.4, "hearth-b"),
+        # Upper clerestory roof turret & triangular roof dormers
+        (950, 261, 15, 8, 7.9, -2.8, "hearth-c"),
+        (933, 286, 11, 9, 6.7, -5.2, "hearth-a"),
+        (1006, 292, 10, 9, 6.1, -1.4, "hearth-b"),
+        (1030, 290, 9, 8, 7.5, -2.1, "hearth-c"),
+        # Right flank timber wall row of 6 glowing vertical windows
+        (935, 332, 9, 11, 5.3, -1.1, "hearth-b"),
+        (946, 332, 9, 11, 7.1, -3.9, "hearth-c"),
+        (956, 332, 9, 11, 6.3, -0.5, "hearth-a"),
+        (965, 332, 9, 11, 5.9, -2.3, "hearth-b"),
+        (974, 332, 9, 11, 6.5, -4.7, "hearth-c"),
+        (982, 332, 9, 11, 7.3, -1.9, "hearth-a"),
+        # Right side gable window, arched doorway & far-right porch slots
+        (1006, 332, 10, 11, 6.7, -3.1, "hearth-b"),
+        (1018, 333, 14, 17, 5.9, -0.9, "hearth-a"),
+        (1044, 332, 10, 9, 7.7, -4.3, "hearth-c"),
+        # Lit village cottage windows & doorways below Meduseld
+        (791, 507, 13, 11, 7.7, -3.1, "hearth-a"),
+        (994, 537, 12, 10, 5.5, -0.9, "hearth-b"),
+        (1096, 513, 15, 13, 6.9, -2.1, "hearth-a"),
+        (1134, 512, 10, 9, 8.1, -4.5, "hearth-c"),
+        (1182, 554, 16, 15, 6.3, -1.6, "hearth-b"),
+        (1238, 509, 13, 11, 7.1, -3.7, "hearth-a"),
+        (1304, 509, 12, 10, 6.5, -2.4, "hearth-c"),
     ]
     return "\n        ".join(
         f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#hearthHalo)" class="{cls}" '
@@ -246,22 +252,24 @@ def build_meduseld_firelight() -> str:
 
 
 def build_gate_braziers() -> str:
-    """Flickering fire braziers flanking the palisade gates and Meduseld porch with ground-light pools."""
+    """Flickering fire braziers flanking the palisade gates and Meduseld terrace/porch with ground-light pools."""
     # (cx, cy, r_halo, rx_core, ry_core, h_dur, h_del, c_dur, c_del)
     braziers = [
-        (624, 474, 34, 4.6, 6.4, 1.93, -0.41, 1.57, -0.83),   # Left gate - left brazier
-        (688, 482, 32, 4.4, 6.0, 2.27, -1.19, 1.79, -0.37),   # Left gate - right brazier
-        (1020, 512, 34, 4.6, 6.4, 2.11, -0.73, 1.63, -1.11),  # Main gate - left brazier
-        (1090, 508, 32, 4.4, 6.0, 2.41, -1.53, 1.87, -0.61),  # Main gate - right brazier
-        (772, 341, 14, 2.4, 3.2, 1.73, -0.29, 1.49, -0.97),   # Meduseld stair left porch torch
-        (811, 341, 14, 2.4, 3.2, 2.33, -1.07, 1.97, -0.53),   # Meduseld stair right porch torch
+        (727, 409, 26, 3.8, 5.2, 1.93, -0.41, 1.57, -0.83),   # Left palisade gate - left torch
+        (768, 413, 26, 3.8, 5.2, 2.27, -1.19, 1.79, -0.37),   # Left palisade gate - right torch
+        (1032, 427, 32, 4.4, 6.0, 2.11, -0.73, 1.63, -1.11),  # Main right gate - left brazier
+        (1083, 428, 30, 4.2, 5.8, 2.41, -1.53, 1.87, -0.61),  # Main right gate - right brazier
+        (803, 342, 16, 2.6, 3.6, 1.73, -0.29, 1.49, -0.97),   # Meduseld left terrace brazier
+        (837, 341, 13, 2.2, 3.0, 2.33, -1.07, 1.97, -0.53),   # Meduseld stair left porch torch
+        (868, 339, 11, 2.0, 2.8, 1.89, -0.67, 1.67, -1.23),   # Meduseld stair center porch torch
+        (902, 337, 14, 2.3, 3.2, 2.17, -1.41, 1.81, -0.49),   # Meduseld right pillar terrace torch
     ]
     # Pulsing warm amber ground-light pools beneath the 4 palisade gate braziers
     ground_pools = [
-        (624, 494, 34, 10, 1.93, -0.41),
-        (688, 502, 32, 9, 2.27, -1.19),
-        (1020, 534, 38, 11, 2.11, -0.73),
-        (1090, 530, 36, 10, 2.41, -1.53),
+        (727, 423, 24, 7, 1.93, -0.41),
+        (768, 427, 24, 7, 2.27, -1.19),
+        (1032, 444, 34, 10, 2.11, -0.73),
+        (1083, 445, 32, 9, 2.41, -1.53),
     ]
     pools = [
         f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#brazierGroundPool)" '
@@ -287,22 +295,24 @@ def build_gate_braziers() -> str:
 
 
 def build_brazier_embers(is_home: bool) -> str:
-    """12 warm orange-gold embers drifting upward and rightward from gate braziers and porch torches (no OBB filter)."""
+    """14 warm orange-gold embers drifting upward and rightward from gate braziers and Meduseld terrace torches."""
     op = "0.94" if is_home else "0.56"
     # (x, y, r, color, dur, delay, cls)
     embers = [
-        (623, 470, 1.5, "#ffd56b", 4.3, -0.5, "ember-rise-a"),
-        (626, 468, 1.2, "#ff9e38", 5.7, -2.9, "ember-rise-b"),
-        (687, 478, 1.4, "#ffc857", 4.9, -1.8, "ember-rise-b"),
-        (690, 476, 1.1, "#ffae42", 6.1, -4.1, "ember-rise-a"),
-        (1019, 508, 1.6, "#ffd975", 4.1, -1.1, "ember-rise-a"),
-        (1022, 506, 1.3, "#ff9933", 5.3, -3.4, "ember-rise-b"),
-        (1089, 504, 1.5, "#ffca5c", 4.7, -0.7, "ember-rise-b"),
-        (1092, 502, 1.2, "#ffa63b", 5.9, -3.9, "ember-rise-a"),
-        (771, 338, 1.1, "#ffd56b", 4.5, -1.6, "ember-rise-a"),
-        (774, 337, 0.9, "#ffaa3d", 5.5, -3.2, "ember-rise-b"),
-        (810, 338, 1.1, "#ffd266", 4.8, -2.3, "ember-rise-b"),
-        (813, 337, 0.9, "#ffa238", 6.3, -4.7, "ember-rise-a"),
+        (726, 405, 1.4, "#ffd56b", 4.3, -0.5, "ember-rise-a"),
+        (729, 404, 1.1, "#ff9e38", 5.7, -2.9, "ember-rise-b"),
+        (767, 409, 1.3, "#ffc857", 4.9, -1.8, "ember-rise-b"),
+        (770, 408, 1.1, "#ffae42", 6.1, -4.1, "ember-rise-a"),
+        (1031, 423, 1.5, "#ffd975", 4.1, -1.1, "ember-rise-a"),
+        (1034, 421, 1.2, "#ff9933", 5.3, -3.4, "ember-rise-b"),
+        (1082, 424, 1.5, "#ffca5c", 4.7, -0.7, "ember-rise-b"),
+        (1085, 422, 1.2, "#ffa63b", 5.9, -3.9, "ember-rise-a"),
+        (802, 338, 1.1, "#ffd56b", 4.5, -1.6, "ember-rise-a"),
+        (805, 337, 0.9, "#ffaa3d", 5.5, -3.2, "ember-rise-b"),
+        (836, 338, 1.0, "#ffd266", 4.8, -2.3, "ember-rise-b"),
+        (867, 336, 1.0, "#ffa238", 6.3, -4.7, "ember-rise-a"),
+        (901, 334, 1.0, "#ffd56b", 5.1, -1.4, "ember-rise-a"),
+        (904, 333, 0.9, "#ff9e38", 5.8, -3.6, "ember-rise-b"),
     ]
     inner = "\n        ".join(
         f'<g transform="translate({x},{y})">'
@@ -315,33 +325,56 @@ def build_brazier_embers(is_home: bool) -> str:
 
 
 def build_night_chimney_smoke(is_home: bool) -> str:
-    """Soft S-curve night smoke plumes rising from Meduseld and cottages, amber-lit at base and moonlit silver aloft."""
-    op = "0.78" if is_home else "0.44"
-    # (x, y, rx, ry, dur, delay, cls, grad)
-    puffs = [
-        # Meduseld upper roof ridge vent
-        (924, 186, 10, 6.5, 13.7, -1.4, "night-smoke-a", "nightSmokeWarmGrad"),
-        (926, 184, 12, 7.5, 13.7, -6.1, "night-smoke-b", "nightSmokeCoolGrad"),
-        (923, 185, 11, 7.0, 13.7, -10.5, "night-smoke-a", "nightSmokeCoolGrad"),
-        # Left village cottage chimney
-        (695, 336, 7.5, 5.0, 11.3, -2.1, "night-smoke-b", "nightSmokeWarmGrad"),
-        (697, 335, 8.5, 5.5, 11.3, -7.6, "night-smoke-a", "nightSmokeCoolGrad"),
-        # Mid-hill cottage chimney
-        (905, 372, 7.5, 5.0, 12.7, -3.4, "night-smoke-a", "nightSmokeWarmGrad"),
-        (907, 371, 8.5, 5.5, 12.7, -9.2, "night-smoke-b", "nightSmokeCoolGrad"),
+    """Soft wind-swept night smoke plumes drifting up-and-right from Meduseld's roof vent and Day's 5 village cottages."""
+    op = "0.80" if is_home else "0.46"
+    # Meduseld central roof vent (942, 236) matching Day verbatim
+    meduseld_puffs = [
+        (942, 236, 10, 6.5, 13.7, -1.2, "night-smoke-a", "nightSmokeWarmGrad"),
+        (944, 235, 12, 7.5, 13.7, -5.8, "night-smoke-b", "nightSmokeCoolGrad"),
+        (941, 237, 11, 7.0, 13.7, -10.3, "night-smoke-a", "nightSmokeCoolGrad"),
     ]
+    # 5 village cottages matching build_chimney_smoke() coordinates verbatim
+    cottages = [
+        (1116, 472, 9.0, 5.8, 11.3, -1.4),  # Right-mid cottage (painted smoke plume)
+        (884, 476, 8.0, 5.2, 12.7, -3.8),   # Upper village cottage
+        (786, 514, 8.5, 5.5, 14.3, -2.1),   # Left foreground cottage
+        (952, 548, 9.0, 5.8, 13.1, -5.2),   # Center foreground cottage
+        (1198, 524, 8.5, 5.5, 15.1, -0.9),  # Right foreground cottage
+    ]
+    all_puffs = list(meduseld_puffs)
+    for cx, cy, rx, ry, dur, d0 in cottages:
+        all_puffs.append((cx, cy, rx, ry, dur, d0, "night-smoke-a", "nightSmokeWarmGrad"))
+        all_puffs.append((cx + 1, cy - 1, rx * 1.12, ry * 1.1, dur, d0 - dur / 3.0, "night-smoke-b", "nightSmokeCoolGrad"))
+        all_puffs.append((cx - 1, cy, rx * 1.05, ry * 1.05, dur, d0 - 2.0 * dur / 3.0, "night-smoke-a", "nightSmokeCoolGrad"))
     inner = "\n        ".join(
         f'<g transform="translate({x},{y})">'
-        f'<ellipse cx="0" cy="0" rx="{rx}" ry="{ry}" fill="url(#{grad})" class="{cls}" '
+        f'<ellipse cx="0" cy="0" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#{grad})" class="{cls}" '
         f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
         f"</g>"
-        for x, y, rx, ry, dur, delay, cls, grad in puffs
+        for x, y, rx, ry, dur, delay, cls, grad in all_puffs
     )
     return f'<g id="night-chimney-smoke" opacity="{op}">\n        {inner}\n      </g>'
 
 
+def build_night_river_shimmer(is_home: bool) -> str:
+    """Subtle cool moonlit silver shimmer glints drifting along Day's winding left-valley river."""
+    op = "0.80" if is_home else "0.44"
+    ribbons = [
+        ("M 268 548 Q 308 538 354 529", 0.9, "6 18 4 22", 19.3, -3.1, "night-river-a", "#d6e9ff"),
+        ("M 421 500 Q 438 506 456 509", 0.8, "5 16 3 20", 23.7, -9.4, "night-river-b", "#bdd8fa"),
+        ("M 421 498 Q 439 492 462 489", 0.75, "4 14", 17.9, -6.2, "night-river-a", "#cee3ff"),
+    ]
+    inner = "\n        ".join(
+        f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" '
+        f'stroke-dasharray="{dash}" class="{cls}" '
+        f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+        for d, sw, dash, dur, delay, cls, col in ribbons
+    )
+    return f'<g id="night-river-shimmer" opacity="{op}">\n        {inner}\n      </g>'
+
+
 def build_night_torch_patrol() -> str:
-    """Subtle silhouetted guard/rider carrying a glowing torch along the winding road from the right gate to Meduseld."""
+    """Subtle silhouetted guard/rider carrying a glowing torch along Day's lower-right road to the right gate and Meduseld."""
     return (
         '<g class="night-patrol-path">\n'
         '        <g class="patrol-bob">\n'
@@ -357,15 +390,15 @@ def build_night_torch_patrol() -> str:
 
 
 def build_snow_peak_sheen(is_home: bool) -> str:
-    """Gentle breathing silver-blue moonlight highlights along the snowy White Mountains peaks."""
+    """Gentle breathing silver-blue moonlight highlights along Day's 5 snowy White Mountains summits."""
     op = "0.86" if is_home else "0.52"
     # (cx, cy, rx, ry, rot, dur, delay)
     peaks = [
-        (382, 224, 48, 22, -24, 17.3, -3.1),
-        (332, 256, 42, 16, -28, 21.7, -9.4),
-        (156, 258, 38, 14, -22, 19.9, -12.8),
-        (556, 268, 36, 14, 18, 23.3, -6.2),
-        (1248, 278, 44, 16, -20, 25.1, -15.6),
+        (856, 88, 52, 22, -16, 17.3, -3.1),    # Towering central peak behind Meduseld
+        (728, 154, 44, 16, -24, 21.7, -9.4),   # Left glacier shoulder
+        (612, 178, 40, 15, -22, 19.9, -12.8),  # Mid-left dark-rock snow peak
+        (292, 214, 42, 15, -20, 23.3, -6.2),   # Far-left snow peak
+        (1225, 152, 46, 16, -18, 25.1, -15.6), # Right snow peak
     ]
     inner = "\n        ".join(
         f'<g transform="translate({cx},{cy}) rotate({rot})">'
@@ -409,14 +442,14 @@ def build_alpine_stars() -> str:
 
 
 def build_alpine_mist(is_home: bool) -> str:
-    """Moonlit mist ribbons drifting across the alpine snow peaks and valley floor."""
-    op = "0.92" if is_home else "0.52"
+    """Moonlit mist ribbons drifting across the left valley floor, winding river, and alpine ridges."""
+    op = "0.86" if is_home else "0.48"
     wisps = [
-        (260, 268, 195, 26, 47.3, -12.4),  # Left alpine peak moonlit mist ribbon
-        (455, 298, 175, 24, 59.1, -31.8),  # Mid-left snow ridge mist ribbon
-        (295, 412, 245, 36, 67.3, -44.6),  # Valley floor mist pool
-        (430, 446, 200, 28, 53.7, -22.5),  # Mid-valley drifting mist ribbon
-        (1230, 398, 165, 28, 57.1, -19.2), # Far-right alpine valley mist
+        (295, 488, 210, 28, 67.3, -44.6),  # Left valley floor mist hugging the river bend
+        (415, 470, 185, 24, 53.7, -22.5),  # Mid-valley mist ribbon above river S-bend
+        (185, 515, 165, 22, 59.1, -31.8),  # Lower-left valley mist trailing behind ridge
+        (1225, 415, 155, 24, 57.1, -19.2), # Far-right alpine valley mist
+        (285, 290, 150, 20, 47.3, -12.4),  # High moonlit mist ribbon off far-left snow ridge
     ]
     inner = "\n        ".join(
         f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#alpineMistGrad)" '
@@ -427,15 +460,16 @@ def build_alpine_mist(is_home: bool) -> str:
 
 
 def build_night_grass_wind(is_home: bool) -> str:
-    """Subtle moonlit grass wind-waves sweeping across the dark plains below Edoras."""
+    """Subtle moonlit grass wind-waves aligned to Day's plains sweeping below Edoras."""
     op = "0.62" if is_home else "0.36"
     # (cx, cy, rx, ry, rot_deg, dur, delay, cls)
     waves = [
-        (210, 618, 190, 24, -6, 19.7, -3.1, "night-grass-a"),
-        (490, 662, 225, 28, -4, 23.9, -11.4, "night-grass-b"),
-        (760, 688, 200, 24, -2, 28.3, -17.2, "night-grass-a"),
-        (1040, 658, 185, 22, 2, 21.3, -6.8, "night-grass-b"),
-        (360, 574, 160, 18, -7, 26.1, -14.1, "night-grass-a"),
+        (220, 625, 195, 26, -6, 19.7, -3.1, "night-grass-a"),
+        (480, 668, 230, 30, -4, 23.9, -11.4, "night-grass-b"),
+        (720, 695, 205, 26, -2, 28.3, -17.2, "night-grass-a"),
+        (890, 650, 185, 24, 1, 21.3, -6.8, "night-grass-b"),
+        (1060, 672, 185, 24, 3, 25.1, -9.4, "night-grass-b"),
+        (360, 565, 165, 20, -8, 26.1, -14.1, "night-grass-a"),
     ]
     inner = "\n        ".join(
         f'<g transform="translate({cx},{cy}) rotate({rot})">'
@@ -448,18 +482,27 @@ def build_night_grass_wind(is_home: bool) -> str:
 
 
 def build_night_banner(calm_attr: str = "") -> str:
-    """Subtle dark-silhouette Rohan banner with faint warm hearth rim on Meduseld's upper roof."""
+    """Subtle dark-silhouette Rohan standards with faint moonlit/hearth rim anchored to Day's painted flagpoles."""
+    banners = [
+        (1009, 220, 1.68, 7, 2.83, -0.90),  # Main Meduseld flagpole
+        (775, 322, 0.90, 9, 3.13, -1.14),   # Left terrace flagpole
+    ]
+    out = []
+    for x, y, sc, rot, dur, delay in banners:
+        out.append(
+            f'      <g transform="translate({x},{y}) rotate({rot}) scale({sc:.2f})">\n'
+            f'        <g class="night-banner-wave" style="animation-duration:{dur:.2f}s;animation-delay:{delay:.2f}s">\n'
+            f'          <path d="M 0 0 Q 11 1.8 25.0 1.4 L 20.4 6.2 L 24.4 10.6 Q 11 11.4 0 11.0 Z" fill="url(#nightBannerCloth)"/>\n'
+            f'          <path d="M 0.6 4.6 Q 10.5 5.9 20.4 5.8 L 19.6 6.9 Q 10.2 7.1 0.6 5.9 Z" fill="#9aa884" opacity="0.18"/>\n'
+            f'          <path d="M 0.5 10.8 Q 11 11.2 24.2 10.5" fill="none" stroke="#e8b860" stroke-width="0.4" stroke-opacity="0.38"/>\n'
+            f'          <path d="M 0.4 0.3 L 0.4 10.8" fill="none" stroke="#c8dcf2" stroke-width="0.38" stroke-opacity="0.30"/>\n'
+            f"        </g>\n"
+            f"      </g>"
+        )
     return (
-        f'<g id="night-meduseld-banner"{calm_attr} opacity="0.90">\n'
-        '      <line x1="926" y1="171" x2="926" y2="205" stroke="#18202c" stroke-width="1.2" stroke-linecap="round"/>\n'
-        '      <g transform="translate(926,172) scale(1.18)">\n'
-        '        <g class="night-banner-wave" style="animation-duration:2.83s;animation-delay:-0.9s">\n'
-        '          <path d="M 0 0 L 22 2.5 L 18.5 7.5 L 22.5 12.5 L 0 11.5 Z" fill="url(#nightBannerCloth)"/>\n'
-        '          <path d="M 0.5 11.3 L 22.2 12.3" fill="none" stroke="#e8b860" stroke-width="0.45" stroke-opacity="0.52"/>\n'
-        '          <path d="M 0.4 0.3 L 0.4 11.2" fill="none" stroke="#e8b860" stroke-width="0.4" stroke-opacity="0.38"/>\n'
-        "        </g>\n"
-        "      </g>\n"
-        "    </g>"
+        f'<g id="night-meduseld-banner"{calm_attr} opacity="0.88">\n'
+        + "\n".join(out)
+        + "\n    </g>"
     )
 
 
@@ -727,12 +770,12 @@ def build_mountain_hawks() -> str:
 
 
 def build_gondor_beacons_dark(calm_attr: str = "") -> str:
-    """Rare distant 3-peak Beacons of Gondor chain arriving across the White Mountains."""
+    """Rare distant 3-peak Beacons of Gondor chain aligned to Day's snowy summits across the White Mountains."""
     # (cx, cy, halo_r, core_r, snow_rx, snow_ry, cls, flicker_dur, flicker_delay)
     peaks = [
-        (153, 224, 11, 1.4, 14, 6, "gondor-beacon-1", 4.3, -0.7),
-        (384, 184, 15, 1.8, 19, 8, "gondor-beacon-2", 5.1, -2.1),
-        (558, 236, 17, 2.0, 21, 8, "gondor-beacon-3", 3.7, -1.4),
+        (292, 214, 12, 1.5, 16, 6, "gondor-beacon-1", 4.3, -0.7),
+        (612, 178, 15, 1.8, 19, 8, "gondor-beacon-2", 5.1, -2.1),
+        (730, 159, 17, 2.0, 21, 8, "gondor-beacon-3", 3.7, -1.4),
     ]
     out = []
     for cx, cy, hr, cr, srx, sry, cls, fdur, fdel in peaks:
@@ -804,6 +847,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         braziers_xml = build_gate_braziers()
         embers_xml = build_brazier_embers(is_home)
         night_smoke_xml = build_night_chimney_smoke(is_home)
+        night_river_xml = build_night_river_shimmer(is_home)
         snow_sheen_xml = build_snow_peak_sheen(is_home)
         stars_xml = build_alpine_stars()
         mist_xml = build_alpine_mist(is_home)
@@ -828,12 +872,21 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <feGaussianBlur in="textured" stdDeviation="2.0"/>
     </filter>
 
-    <!-- White Mountains & Meduseld Skyline Mask (moonlit clouds pass cleanly behind peaks & roof) -->
+    <!-- White Mountains Skyline Mask (verbatim Day skyline: stars and moonlit clouds stay cleanly behind peaks) -->
     <mask id="mountainSkyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="756">
       <rect x="0" y="0" width="1344" height="756" fill="#000000"/>
-      <path d="M 0 0 L 1344 0 L 1344 278 L 1255 250 L 1165 292 L 1090 296 L 1045 272 L 990 206 L 912 178 L 848 174 L 790 256 L 720 272 L 665 288 L 560 235 L 475 248 L 385 184 L 285 245 L 220 252 L 155 225 L 70 264 L 0 280 Z"
+      <path d="M 0 0 L 1344 0 L 1344 185 L 1305 182 L 1225 152 L 1140 185 L 1040 200 L 965 145 L 855 88 L 735 152 L 695 195 L 610 175 L 470 238 L 395 300 L 290 215 L 175 260 L 75 265 L 0 285 Z"
             fill="#ffffff"/>
     </mask>
+
+    <!-- Cool Midnight Terrain Glaze (pulls grassy valley/foreground y≈380..756 into rich moonlit indigo before warm glows) -->
+    <linearGradient id="nightTerrainGlaze" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="49%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#4a678e" stop-opacity="0.50"/>
+      <stop offset="76%" stop-color="#354f74" stop-opacity="0.64"/>
+      <stop offset="100%" stop-color="#243959" stop-opacity="0.74"/>
+    </linearGradient>
 
     <!-- Night Moonlit Clouds, Snow Sheen, Alpine Mist, Moonlit Grass, Chimney Smoke, Hearth & Brazier Gradients -->
     <radialGradient id="nightCloudGrad" cx="50%" cy="46%" r="50%">
@@ -950,18 +1003,20 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       17.2% { transform: translate(-126px, 46px); opacity: 0.56; }
       17.8%, 100% { transform: translate(-182px, 66px); opacity: 0; }
     }
-    /* Night Watch Torch Patrol along the Winding Road through the Right Gate to Meduseld (53s cycle) */
+    /* Night Watch Torch Patrol along Day's lower-right road through the right gate up toward Meduseld (53s cycle) */
     @keyframes nightPatrolPath {
-      0% { transform: translate(1055px, 514px) scale(0.95); opacity: 0; }
-      8% { transform: translate(1040px, 494px) scale(0.92); opacity: 0.94; }
-      14% { transform: translate(1036px, 476px) scale(0.89); opacity: 0.96; }
-      22% { transform: translate(975px, 446px) scale(0.86); opacity: 0.96; }
-      38% { transform: translate(905px, 434px) scale(0.80); opacity: 0.94; }
-      52% { transform: translate(934px, 412px) scale(0.76); opacity: 0.92; }
-      68% { transform: translate(865px, 394px) scale(0.72); opacity: 0.90; }
-      84% { transform: translate(758px, 366px) scale(0.68); opacity: 0.86; }
-      94% { transform: translate(784px, 352px) scale(0.64); opacity: 0.72; }
-      100% { transform: translate(798px, 344px) scale(0.60); opacity: 0; }
+      0% { transform: translate(948px, 612px) scale(0.94); opacity: 0; }
+      10% { transform: translate(1012px, 590px) scale(0.91); opacity: 0.94; }
+      22% { transform: translate(1046px, 566px) scale(0.88); opacity: 0.96; }
+      35% { transform: translate(1034px, 538px) scale(0.82); opacity: 0.96; }
+      50% { transform: translate(988px, 504px) scale(0.76); opacity: 0.95; }
+      64% { transform: translate(1036px, 466px) scale(0.72); opacity: 0.92; }
+      74% { transform: translate(1058px, 434px) scale(0.68); opacity: 0.84; }
+      80% { transform: translate(1038px, 416px) scale(0.64); opacity: 0; }
+      84% { transform: translate(944px, 386px) scale(0.62); opacity: 0; }
+      89% { transform: translate(964px, 379px) scale(0.60); opacity: 0.82; }
+      95% { transform: translate(988px, 370px) scale(0.58); opacity: 0.72; }
+      100% { transform: translate(1006px, 363px) scale(0.56); opacity: 0; }
     }
     @keyframes patrolBob {
       0%, 100% { transform: translateY(0px); }
@@ -1040,17 +1095,27 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     }}
     @keyframes nightSmokeA {{
       0% {{ transform: translate(0px, 0px) scale(0.55); opacity: 0; }}
-      16% {{ transform: translate(7px, -11px) scale(0.86); opacity: 0.74; }}
-      48% {{ transform: translate(-3px, -28px) scale(1.28); opacity: 0.50; }}
-      78% {{ transform: translate(15px, -46px) scale(1.74); opacity: 0.22; }}
-      100% {{ transform: translate(26px, -64px) scale(2.10); opacity: 0; }}
+      16% {{ transform: translate(12px, -8px) scale(0.86); opacity: 0.74; }}
+      48% {{ transform: translate(32px, -21px) scale(1.28); opacity: 0.50; }}
+      78% {{ transform: translate(50px, -31px) scale(1.70); opacity: 0.22; }}
+      100% {{ transform: translate(66px, -38px) scale(2.05); opacity: 0; }}
     }}
     @keyframes nightSmokeB {{
       0% {{ transform: translate(0px, 0px) scale(0.50); opacity: 0; }}
-      18% {{ transform: translate(-5px, -12px) scale(0.88); opacity: 0.70; }}
-      52% {{ transform: translate(11px, -30px) scale(1.32); opacity: 0.46; }}
-      80% {{ transform: translate(4px, -48px) scale(1.78); opacity: 0.20; }}
-      100% {{ transform: translate(22px, -66px) scale(2.15); opacity: 0; }}
+      18% {{ transform: translate(14px, -7px) scale(0.88); opacity: 0.70; }}
+      52% {{ transform: translate(35px, -19px) scale(1.32); opacity: 0.46; }}
+      80% {{ transform: translate(54px, -29px) scale(1.75); opacity: 0.20; }}
+      100% {{ transform: translate(70px, -36px) scale(2.10); opacity: 0; }}
+    }}
+    @keyframes nightRiverFlowA {{
+      0% {{ stroke-dashoffset: 0; opacity: 0.20; }}
+      48% {{ stroke-dashoffset: -25; opacity: 0.36; }}
+      100% {{ stroke-dashoffset: -50; opacity: 0.20; }}
+    }}
+    @keyframes nightRiverFlowB {{
+      0% {{ stroke-dashoffset: 0; opacity: 0.26; }}
+      52% {{ stroke-dashoffset: -22; opacity: 0.14; }}
+      100% {{ stroke-dashoffset: -44; opacity: 0.26; }}
     }}
     @keyframes emberRiseA {{
       0% {{ transform: translate(0px, 0px) scale(0.75); opacity: 0; }}
@@ -1118,6 +1183,8 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .mist-drift {{ animation: mistDrift 53s ease-in-out infinite; }}
     .night-smoke-a {{ transform-box: fill-box; transform-origin: center; animation: nightSmokeA 13.7s ease-out infinite; }}
     .night-smoke-b {{ transform-box: fill-box; transform-origin: center; animation: nightSmokeB 13.7s ease-out infinite; }}
+    .night-river-a {{ animation: nightRiverFlowA 19.3s linear infinite; }}
+    .night-river-b {{ animation: nightRiverFlowB 23.7s linear infinite; }}
     .ember-rise-a {{ transform-box: fill-box; transform-origin: center; animation: emberRiseA 4.7s ease-out infinite; }}
     .ember-rise-b {{ transform-box: fill-box; transform-origin: center; animation: emberRiseB 5.3s ease-out infinite; }}
     .hearth-a {{ animation: hearthA 6.3s ease-in-out infinite; }}
@@ -1138,17 +1205,21 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       .brazier-halo-flicker, .brazier-pool-flicker, .brazier-core-flicker {{ opacity: 0.90; transform: none; }}
       .star-twinkle-a, .star-twinkle-b {{ opacity: 0.78; transform: none; }}
       .mist-drift {{ opacity: 0.62; }}
-      .night-smoke-a, .night-smoke-b {{ opacity: 0.22; transform: translate(8px, -18px) scale(1.1); }}
+      .night-smoke-a, .night-smoke-b {{ opacity: 0.22; transform: translate(16px, -11px) scale(1.1); }}
+      .night-river-a, .night-river-b {{ opacity: 0.26; }}
       .ember-rise-a, .ember-rise-b {{ opacity: 0; }}{night_reduced_hero}
     }}"""
 
         mode_fx = f"""
+    <!-- 1b. Cool Midnight Terrain Glaze (applied right after base image and before all screen-blended warm glows) -->
+    <rect x="0" y="0" width="1344" height="756" fill="url(#nightTerrainGlaze)" style="mix-blend-mode:multiply"/>
+
     <!-- 2. Moonlit Grass Wind-Waves across the Dark Plains -->
     {night_grass_xml}
 
-    <!-- 3. Merged Screen-Blend Night Atmosphere, Stars, Clouds, Mist, Smoke, Firelight & Braziers -->
+    <!-- 3. Merged Screen-Blend Night Atmosphere, Stars, Clouds, Mist, River, Smoke, Firelight and Braziers -->
     <g id="night-screen-fx" style="mix-blend-mode:screen">
-      <g id="night-sky-fx" opacity="{stars_op}">
+      <g id="night-sky-fx" mask="url(#mountainSkyMask)" opacity="{stars_op}">
         {stars_xml}{shooting_star_xml}
       </g>
 
@@ -1170,6 +1241,8 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       {snow_sheen_xml}{beacons_dark_xml}
 
       {mist_xml}
+
+      {night_river_xml}
 
       {night_smoke_xml}
 
